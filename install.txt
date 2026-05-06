@@ -1,0 +1,40 @@
+2. Update packages
+sudo apt update && sudo apt upgrade -y
+3. Install Docker
+sudo apt install docker.io -y
+4. Start and enable Docker
+sudo systemctl start docker
+sudo systemctl enable docker
+
+Check status:
+
+sudo systemctl status docker
+5. Add Ubuntu user to Docker group
+
+This allows you to run Docker without sudo.
+
+sudo usermod -aG docker ubuntu
+
+Apply changes:
+
+newgrp docker
+
+
+6. Verify Docker
+docker --version
+
+Test Docker:
+
+docker run hello-world
+
+You should see a success message.
+
+7. Install Docker Compose Plugin
+
+Modern Docker uses docker compose instead of old docker-compose.
+
+sudo apt install docker-compose-plugin -y
+
+Check version:
+
+docker compose version
